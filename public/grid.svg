@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <path d="M0 40H40V0H0V40Z" fill="currentColor" fill-opacity="0.06"/>
+  <path d="M20 40H40V0H20V40Z" fill="currentColor" fill-opacity="0.04"/>
+  <path d="M0 20H40V40H0V20Z" fill="currentColor" fill-opacity="0.04"/>
+</svg>

@@ -171,7 +171,7 @@ export const useEventsFiltered = () => {
             // ─────────────────────────────────────────────────────
             .filter((event) => {
                 // Pas de filtre sélectionné = on garde tout
-                if (!categoryFilter || categoryFilter === 'all' || searchFilter) return true;
+                if (!categoryFilter || categoryFilter === 'all') return true;
 
                 // Comparaison stricte (string vs string)
                 return String(event.category) === String(categoryFilter);
@@ -186,10 +186,11 @@ export const useEventsFiltered = () => {
 
                 // Recherche case-insensitive
                 const searchText = searchFilter.toLowerCase();
-                const title = event.title.toLowerCase();
+                const title = (event.title || '').toLowerCase();
+                const description = (event.description || '').toLowerCase();
 
                 // Match dans titre OU description
-                return title.includes(searchText);
+                return title.includes(searchText) || description.includes(searchText);
             });
 
         // ─────────────────────────────────────────────────────────

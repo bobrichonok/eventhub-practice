@@ -33,11 +33,12 @@ export const SESSION_COOKIE_NAME = 'eventhub_student_session';
  */
 const JWT_SECRET = process.env.JWT_SECRET;
 
-if (!JWT_SECRET) {
+if (!JWT_SECRET || JWT_SECRET === 'replace-this-with-a-long-random-string') {
     // This error is intentionally thrown at module load time, not at request time.
     // It means the application will refuse to start without a secret,
-    // rather than silently using an undefined key and creating invalid tokens.
-    throw new Error('JWT_SECRET environment variable is not set. See .env.example for setup instructions.');
+    // rather than silently using an undefined or well-known default key
+    // and creating tokens that anyone could forge.
+    throw new Error('JWT_SECRET environment variable is not set (or still uses the example placeholder). See .env.example for setup instructions.');
 }
 
 /**
