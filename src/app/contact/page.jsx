@@ -48,6 +48,7 @@ export default function ContactPage() {
     // États UI
     const [errors, setErrors] = useState({});
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [consent, setConsent] = useState(false);
 
     // ==================== VALIDATION ====================
     /**
@@ -88,6 +89,9 @@ export default function ContactPage() {
         }
 
         setErrors(newErrors);
+        if (!consent) {
+            newErrors.consent = "Требуется согласие на обработку персональных данных";
+        }
         return Object.keys(newErrors).length === 0;
     };
 
@@ -221,8 +225,29 @@ export default function ContactPage() {
                                     </div>
                                 </div>
 
-                                {/* Bouton Submit */}
-                                <Button type="submit" disabled={isSubmitting} className="w-full">
+                                {/* Consentement */}
+                                <div className="space-y-2">
+                                    <div className="flex items-start gap-2">
+                                        <input
+                                            type="checkbox"
+                                            id="consent"
+                                            checked={consent}
+                                            onChange={e => setConsent(e.target.checked)}
+                                            className="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                                        />
+                                        <label htmlFor="consent" className="text-sm text-gray-600">
+                                            {"Я согласен(на) на обработку "}
+                                            <Link href="/politika-konfidencialnosti" className="text-indigo-600 hover:underline">
+                                                {"персональных данных"}
+                                            </Link>
+                                            {" в соответствии с политикой конфиденциальности"}
+                                        </label>
+                                    </div>
+                                    {errors.consent && <p className="text-red-500 text-sm">{errors.consent}</p>}
+                                </div>
+
+                            {/* Bouton Submit */}
+                                <Button type="submit" disabled={isSubmitting || !consent} className="w-full">
                                     {isSubmitting ? (
                                         <>
                                             <svg className="animate-spin h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
